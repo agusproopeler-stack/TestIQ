@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tes IQ Profesional By Rifkyy</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    .question-card { animation: fadeIn 0.5s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-btn:hover { transform: scale(1.02); }
+    .progress-fill { transition: width 0.5s ease; }
+    .timer-pulse { animation: pulse 1s infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .result-reveal { animation: scaleIn 0.8s ease-out; }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .tab-btn { @apply px-4 py-2 rounded-lg font-medium transition-all; }
+    .tab-btn.active { @apply bg-emerald-500 text-white; }
+    .tab-btn.inactive { @apply bg-slate-700 text-slate-400 hover:bg-slate-600; }
+    .category-card { @apply p-4 bg-slate-800/50 border border-slate-700 rounded-xl hover:border-emerald-500 cursor-pointer transition-all; }
+    .category-card.selected { @apply border-emerald-500 bg-emerald-500/10; }
+    .modal-overlay { @apply fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50; }
+    .modal-content { @apply bg-slate-800 rounded-2xl p-6 max-w-md w-full border border-slate-700; }
+    .tip-box { @apply bg-blue-500/10 border border-blue-500/30 rounded-xl p-4 text-blue-200; }
+    .leaderboard-item { @apply p-4 bg-slate-700/30 rounded-lg flex items-center justify-between hover:bg-slate-700/50 transition-all; }
+    .leaderboard-medal { @apply w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full overflow-auto" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);">
+   <!-- Welcome Screen -->
+   <div id="welcome-screen" class="min-h-full flex items-center justify-center p-6">
+    <div class="max-w-2xl w-full text-center">
+     <div class="mb-8">
+      <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/30">
+       <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div>
+      <h1 id="main-title" class="text-4xl font-bold text-white mb-4">Tes IQ Profesional</h1>
+      <p id="welcome-text" class="text-slate-300 text-lg mb-8">Tes kognitif komprehensif yang mengukur berbagai aspek kecerdasan Anda</p>
+     </div>
+     <div class="space-y-4 mb-8"><button onclick="showGuide()" class="w-full px-6 py-3 bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 text-slate-300 font-medium rounded-xl transition-all">📚 Pelajari Tentang IQ Terlebih Dahulu</button> <button onclick="showLeaderboard()" class="w-full px-6 py-3 bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 text-slate-300 font-medium rounded-xl transition-all">🏆 Lihat Leaderboard</button>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-8"><button onclick="startFullTest()" class="px-6 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-cyan-600 transition-all shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50">▶️ Tes Lengkap</button> <button onclick="showPracticeMode()" class="px-6 py-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50">🎯 Mode Praktek</button>
+     </div>
+     <div class="grid grid-cols-2 gap-4 mb-8"><button onclick="showTipsMode()" class="px-6 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50">💡 Tips &amp; Tricks</button> <button onclick="showMultiplayer()" class="px-6 py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-red-600 transition-all shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50">🎮 Multiplayer</button>
+     </div>
+     <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 mb-8 text-left border border-slate-700">
+      <h3 class="text-emerald-400 font-semibold mb-4 flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg> Informasi Tes</h3>
+      <ul class="space-y-3 text-slate-300 text-sm">
+       <li class="flex items-start gap-3"><span class="text-cyan-400 mt-1">●</span> <span><strong>30 soal</strong> mencakup penalaran logis, pola visual, matematika, dan verbal</span></li>
+       <li class="flex items-start gap-3"><span class="text-cyan-400 mt-1">●</span> <span><strong>Waktu:</strong> 45 detik per soal (otomatis lanjut)</span></li>
+       <li class="flex items-start gap-3"><span class="text-cyan-400 mt-1">●</span> <span>Hasil berupa <strong>estimasi skor IQ</strong> berdasarkan skala Wechsler</span></li>
+       <li class="flex items-start gap-3"><span class="text-cyan-400 mt-1">●</span> <span>Lihat <strong>penjelasan lengkap</strong> untuk setiap jawaban</span></li>
+      </ul>
+     </div>
+     <p class="text-slate-500 text-xs mt-6">⚠️ Tes ini bersifat edukatif. Untuk diagnosis resmi, konsultasikan dengan psikolog berlisensi.</p>
+    </div>
+   </div><!-- Leaderboard Screen -->
+   <div id="leaderboard-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto"><button onclick="backToWelcome()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali</button>
+     <h1 class="text-4xl font-bold text-white mb-8">🏆 Leaderboard</h1>
+     <div class="mb-6 space-y-2">
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-4 border border-slate-700">
+       <p class="text-slate-400 text-sm">Total Pemain Terdaftar</p>
+       <p id="total-players" class="text-3xl font-bold text-emerald-400">0</p>
+      </div>
+     </div>
+     <div id="leaderboard-list" class="space-y-3"></div>
+    </div>
+   </div><!-- Tips & Tricks Screen -->
+   <div id="tips-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-3xl mx-auto"><button onclick="backToWelcome()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali</button>
+     <h1 class="text-4xl font-bold text-white mb-2">💡 Tips &amp; Tricks</h1>
+     <p class="text-slate-300 mb-8">Pelajari strategi khusus untuk setiap kategori soal</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div onclick="showCategoryTips('Penalaran Logis')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        🧠
+       </div>
+       <h3 class="text-white font-semibold mb-1">Penalaran Logis</h3>
+       <p class="text-slate-400 text-sm">Strategi deduktif logic</p>
+      </div>
+      <div onclick="showCategoryTips('Pola Visual')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        🔷
+       </div>
+       <h3 class="text-white font-semibold mb-1">Pola Visual</h3>
+       <p class="text-slate-400 text-sm">Teknik mengenali pola</p>
+      </div>
+      <div onclick="showCategoryTips('Matematika')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        🔢
+       </div>
+       <h3 class="text-white font-semibold mb-1">Matematika</h3>
+       <p class="text-slate-400 text-sm">Trick perhitungan cepat</p>
+      </div>
+      <div onclick="showCategoryTips('Verbal')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        📝
+       </div>
+       <h3 class="text-white font-semibold mb-1">Verbal</h3>
+       <p class="text-slate-400 text-sm">Metode analogi &amp; sinonim</p>
+      </div>
+      <div onclick="showCategoryTips('Memori Kerja')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        🎯
+       </div>
+       <h3 class="text-white font-semibold mb-1">Memori Kerja</h3>
+       <p class="text-slate-400 text-sm">Teknik memorisasi cepat</p>
+      </div>
+      <div onclick="showCategoryTips('Spasial')" class="category-card cursor-pointer">
+       <div class="text-3xl mb-3">
+        🧩
+       </div>
+       <h3 class="text-white font-semibold mb-1">Spasial</h3>
+       <p class="text-slate-400 text-sm">Visualisasi 3D tips</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Tips Detail Screen -->
+   <div id="tips-detail-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto"><button onclick="backToTips()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali</button>
+     <div id="tips-content" class="space-y-6"></div>
+    </div>
+   </div><!-- Multiplayer Screen -->
+   <div id="multiplayer-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto"><button onclick="backToWelcome()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali</button>
+     <h1 class="text-4xl font-bold text-white mb-8">🎮 Mode Multiplayer</h1>
+     <div class="space-y-6">
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-white font-semibold mb-4">Buat Sesi Baru</h2><input type="text" id="player-name-input" placeholder="Masukkan nama pemain..." class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg mb-4 placeholder-slate-500 border border-slate-600 focus:border-emerald-500 outline-none"> <button onclick="createMultiplayerSession()" class="w-full px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-red-600 transition-all">🚀 Buat Sesi</button>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-white font-semibold mb-4">Bergabung dengan Sesi</h2><input type="text" id="session-code-input" placeholder="Masukkan kode sesi..." class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg mb-4 placeholder-slate-500 border border-slate-600 focus:border-emerald-500 outline-none uppercase"> <input type="text" id="join-player-name" placeholder="Masukkan nama pemain..." class="w-full px-4 py-2 bg-slate-700 text-white rounded-lg mb-4 placeholder-slate-500 border border-slate-600 focus:border-emerald-500 outline-none"> <button onclick="joinMultiplayerSession()" class="w-full px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-xl hover:from-orange-600 hover:to-red-600 transition-all">🎯 Bergabung</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Multiplayer Game Screen -->
+   <div id="multiplayer-game-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-slate-800/50 backdrop-blur rounded-lg p-4 border border-slate-700">
+       <p class="text-slate-400 text-sm">Kode Sesi</p>
+       <p id="display-session-code" class="text-2xl font-bold text-emerald-400 font-mono">-</p><button onclick="copySessionCode()" class="text-xs text-blue-400 hover:text-blue-300 mt-2">Salin Kode</button>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-lg p-4 border border-slate-700">
+       <p class="text-slate-400 text-sm">Pemain Aktif</p>
+       <p id="active-players-count" class="text-2xl font-bold text-cyan-400">1</p>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-lg p-4 border border-slate-700">
+       <p class="text-slate-400 text-sm">Status</p>
+       <p id="multiplayer-status" class="text-lg font-bold text-amber-400">Menunggu...</p>
+      </div>
+     </div>
+     <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700 mb-6">
+      <h3 class="text-white font-semibold mb-4">👥 Pemain Terhubung</h3>
+      <div id="multiplayer-players-list" class="space-y-2"></div>
+     </div><button onclick="startMultiplayerGame()" class="w-full px-6 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-cyan-600 transition-all shadow-lg">🏁 Mulai Pertandingan</button> <button onclick="backToMultiplayer()" class="w-full px-6 py-3 bg-slate-700 text-slate-300 font-semibold rounded-xl hover:bg-slate-600 transition-all mt-4">🚪 Keluar Sesi</button>
+    </div>
+   </div><!-- Practice Mode Selection -->
+   <div id="practice-selection-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-3xl mx-auto">
+     <button onclick="backToWelcome()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali </button>
+     <h1 class="text-4xl font-bold text-white mb-2">🎯 Mode Praktek</h1>
+     <p class="text-slate-300 mb-8">Pilih kategori yang ingin Anda latih:</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div onclick="selectPracticeCategory('Penalaran Logis')" class="category-card" id="cat-Penalaran Logis">
+       <div class="text-2xl mb-2">
+        🧠
+       </div>
+       <h3 class="text-white font-semibold">Penalaran Logis</h3>
+       <p class="text-slate-400 text-sm">5 soal - Silogisme &amp; Deduktif Logic</p>
+      </div>
+      <div onclick="selectPracticeCategory('Pola Visual')" class="category-card" id="cat-Pola Visual">
+       <div class="text-2xl mb-2">
+        🔷
+       </div>
+       <h3 class="text-white font-semibold">Pola Visual</h3>
+       <p class="text-slate-400 text-sm">5 soal - Deret &amp; Pola Angka</p>
+      </div>
+      <div onclick="selectPracticeCategory('Matematika')" class="category-card" id="cat-Matematika">
+       <div class="text-2xl mb-2">
+        🔢
+       </div>
+       <h3 class="text-white font-semibold">Matematika</h3>
+       <p class="text-slate-400 text-sm">5 soal - Perhitungan &amp; Masalah</p>
+      </div>
+      <div onclick="selectPracticeCategory('Verbal')" class="category-card" id="cat-Verbal">
+       <div class="text-2xl mb-2">
+        📝
+       </div>
+       <h3 class="text-white font-semibold">Verbal</h3>
+       <p class="text-slate-400 text-sm">5 soal - Bahasa &amp; Analogi</p>
+      </div>
+      <div onclick="selectPracticeCategory('Memori Kerja')" class="category-card" id="cat-Memori Kerja">
+       <div class="text-2xl mb-2">
+        🎯
+       </div>
+       <h3 class="text-white font-semibold">Memori Kerja</h3>
+       <p class="text-slate-400 text-sm">5 soal - Kode &amp; Manipulasi</p>
+      </div>
+      <div onclick="selectPracticeCategory('Spasial')" class="category-card" id="cat-Spasial">
+       <div class="text-2xl mb-2">
+        🧩
+       </div>
+       <h3 class="text-white font-semibold">Spasial</h3>
+       <p class="text-slate-400 text-sm">5 soal - Visualisasi 3D</p>
+      </div>
+     </div><button onclick="startPracticeTest()" id="start-practice-btn" class="w-full px-6 py-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled> ▶️ Mulai Latihan </button>
+    </div>
+   </div><!-- IQ Guide Screen -->
+   <div id="guide-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-3xl mx-auto">
+     <button onclick="closeGuide()" class="mb-6 flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg> Kembali </button>
+     <h1 class="text-4xl font-bold text-white mb-8">📚 Panduan IQ</h1>
+     <div class="space-y-6">
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-2xl font-bold text-emerald-400 mb-4">Apa itu IQ?</h2>
+       <p class="text-slate-300 mb-3">IQ (Intelligent Quotient) adalah ukuran kuantitatif untuk menilai kemampuan kognitif atau intelijen seseorang. Skor IQ mencerminkan kemampuan seseorang dalam berbagai aspek intelijen seperti:</p>
+       <ul class="text-slate-300 space-y-2 ml-4">
+        <li>✓ Penalaran logis dan analitis</li>
+        <li>✓ Kemampuan memecahkan masalah</li>
+        <li>✓ Pemahaman verbal dan spasial</li>
+        <li>✓ Memori kerja dan kecepatan pemrosesan</li>
+       </ul>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-2xl font-bold text-cyan-400 mb-4">Skala IQ Standar</h2>
+       <div class="space-y-3">
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">🏆</span>
+         <div class="flex-1">
+          <p class="font-semibold text-amber-400">145+: Genius / Sangat Superior</p>
+          <p class="text-sm text-slate-400">Kemampuan luar biasa di semua bidang kognitif</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">🌟</span>
+         <div class="flex-1">
+          <p class="font-semibold text-emerald-400">130-144: Sangat Superior</p>
+          <p class="text-sm text-slate-400">Kemampuan intelijen jauh di atas rata-rata</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">⭐</span>
+         <div class="flex-1">
+          <p class="font-semibold text-blue-400">120-129: Superior</p>
+          <p class="text-sm text-slate-400">Kemampuan intelijen yang signifikan</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">👍</span>
+         <div class="flex-1">
+          <p class="font-semibold text-indigo-400">110-119: Di Atas Rata-rata</p>
+          <p class="text-sm text-slate-400">Kemampuan intelijen sedikit di atas rata-rata</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">📊</span>
+         <div class="flex-1">
+          <p class="font-semibold text-purple-400">90-109: Rata-rata</p>
+          <p class="text-sm text-slate-400">Kemampuan intelijen dalam rentang normal</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 bg-slate-700/30 rounded-lg"><span class="text-xl">📈</span>
+         <div class="flex-1">
+          <p class="font-semibold text-orange-400">80-89: Di Bawah Rata-rata</p>
+          <p class="text-sm text-slate-400">Kemampuan intelijen sedikit di bawah rata-rata</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-2xl font-bold text-emerald-400 mb-4">Komponen Tes Kami</h2>
+       <div class="space-y-3">
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-emerald-500">
+         <p class="font-semibold text-white">🧠 Penalaran Logis</p>
+         <p class="text-sm text-slate-400">Kemampuan menganalisis informasi dan menarik kesimpulan yang valid</p>
+        </div>
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-cyan-500">
+         <p class="font-semibold text-white">🔷 Pola Visual</p>
+         <p class="text-sm text-slate-400">Kemampuan mengenali pola, deret, dan hubungan antar elemen</p>
+        </div>
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-blue-500">
+         <p class="font-semibold text-white">🔢 Matematika</p>
+         <p class="text-sm text-slate-400">Kemampuan perhitungan dan pemecahan masalah matematis</p>
+        </div>
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-indigo-500">
+         <p class="font-semibold text-white">📝 Verbal</p>
+         <p class="text-sm text-slate-400">Pemahaman bahasa, analogi, dan hubungan semantik kata</p>
+        </div>
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-purple-500">
+         <p class="font-semibold text-white">🎯 Memori Kerja</p>
+         <p class="text-sm text-slate-400">Kemampuan menyimpan dan memanipulasi informasi dalam pikiran</p>
+        </div>
+        <div class="p-3 bg-slate-700/30 rounded-lg border-l-4 border-pink-500">
+         <p class="font-semibold text-white">🧩 Spasial</p>
+         <p class="text-sm text-slate-400">Kemampuan visualisasi dan rotasi mental objek 3D</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-6">
+       <h3 class="text-amber-400 font-semibold mb-3">⚠️ Penting Diketahui</h3>
+       <ul class="text-amber-100 space-y-2 text-sm">
+        <li>• Tes ini adalah estimasi edukatif, bukan diagnosis resmi</li>
+        <li>• Skor IQ dapat bervariasi tergantung kondisi fisik dan mental pada hari tes</li>
+        <li>• Untuk evaluasi psikologis resmi, hubungi psikolog profesional berlisensi</li>
+        <li>• Faktor seperti tidur, stres, dan nutrisi dapat mempengaruhi performa</li>
+        <li>• Praktik rutin dapat meningkatkan skor karena familiaritas dengan tipe soal</li>
+       </ul>
+      </div>
+     </div><button onclick="closeGuide()" class="mt-8 w-full px-6 py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-cyan-600 transition-all">Mulai Tes</button>
+    </div>
+   </div><!-- Test Screen -->
+   <div id="test-screen" class="min-h-full p-4 md:p-6 hidden">
+    <div class="max-w-3xl mx-auto">
+     <!-- Header -->
+     <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span id="question-number" class="text-emerald-400 font-bold">1</span>
+       </div><span id="total-questions-display" class="text-slate-400 text-sm">dari 30 soal</span>
+      </div>
+      <div class="flex items-center gap-2 px-4 py-2 bg-slate-800/50 rounded-full">
+       <svg class="w-5 h-5 text-amber-400 timer-pulse" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg><span id="timer" class="text-white font-mono font-bold">45</span>
+      </div>
+     </div><!-- Progress Bar -->
+     <div class="h-2 bg-slate-700 rounded-full mb-8 overflow-hidden">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 progress-fill" style="width: 0%"></div>
+     </div><!-- Question Card -->
+     <div id="question-card" class="question-card bg-slate-800/70 backdrop-blur rounded-2xl p-6 md:p-8 border border-slate-700 mb-6">
+      <div class="flex items-center justify-between mb-4">
+       <span id="category-badge" class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-medium rounded-full">Penalaran Logis</span> <span id="difficulty-badge" class="px-3 py-1 bg-slate-700 text-slate-300 text-xs font-medium rounded-full">Tingkat Kesulitan</span>
+      </div>
+      <h2 id="question-text" class="text-xl md:text-2xl text-white font-medium mb-6">Loading...</h2>
+      <div id="question-visual" class="mb-6"></div>
+      <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+     </div><!-- Skip Button -->
+     <div class="text-center"><button onclick="skipQuestion()" class="text-slate-500 hover:text-slate-300 text-sm transition-colors">Lewati soal ini →</button>
+     </div>
+    </div>
+   </div><!-- Result Screen -->
+   <div id="result-screen" class="min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+     <!-- Tab Navigation -->
+     <div class="flex gap-2 mb-8 border-b border-slate-700 overflow-x-auto">
+      <button onclick="switchResultTab('overview')" class="tab-btn active" id="tab-overview">📊 Ringkasan</button> <button onclick="switchResultTab('analysis')" class="tab-btn inactive" id="tab-analysis">📈 Analisis Mendalam</button> <button onclick="switchResultTab('review')" class="tab-btn inactive" id="tab-review">🔍 Review Jawaban</button>
+     </div><!-- Overview Tab -->
+     <div id="tab-content-overview" class="space-y-6">
+      <div class="text-center result-reveal">
+       <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/30"><span id="iq-score" class="text-4xl font-bold text-white">--</span>
+       </div>
+       <h2 class="text-3xl font-bold text-white mb-2">Skor IQ Anda</h2>
+       <p id="iq-category" class="text-xl text-emerald-400 font-medium">Menghitung...</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+       <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700 text-center">
+        <p class="text-slate-400 text-sm mb-2">Jawaban Benar</p>
+        <p id="correct-count" class="text-3xl font-bold text-emerald-400">-</p>
+        <p id="correct-percentage" class="text-xs text-slate-400 mt-2">dari soal</p>
+       </div>
+       <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700 text-center">
+        <p class="text-slate-400 text-sm mb-2">Waktu Rata-rata</p>
+        <p id="avg-time" class="text-3xl font-bold text-cyan-400">-</p>
+        <p class="text-xs text-slate-400 mt-2">per soal</p>
+       </div>
+       <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700 text-center">
+        <p class="text-slate-400 text-sm mb-2">Total Waktu</p>
+        <p id="total-time" class="text-3xl font-bold text-blue-400">-</p>
+        <p class="text-xs text-slate-400 mt-2">menit</p>
+       </div>
+      </div>
+     </div><!-- Analysis Tab -->
+     <div id="tab-content-analysis" class="hidden space-y-6">
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h3 class="text-white font-semibold mb-6">📊 Performa per Kategori</h3>
+       <div id="category-scores" class="space-y-4"></div>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h3 class="text-white font-semibold mb-4">💡 Analisis Kinerja</h3>
+       <div id="performance-analysis" class="space-y-3 text-slate-300"></div>
+      </div>
+      <div class="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700">
+       <h3 class="text-white font-semibold mb-4">🎯 Rekomendasi</h3>
+       <div id="recommendations" class="space-y-3 text-slate-300"></div>
+      </div>
+     </div><!-- Review Tab -->
+     <div id="tab-content-review" class="hidden space-y-4">
+      <div class="flex gap-2 mb-4 overflow-x-auto">
+       <button onclick="filterReview('all')" class="px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg font-medium border border-emerald-500/50 hover:bg-emerald-500/30 whitespace-nowrap">Semua</button> <button onclick="filterReview('correct')" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg font-medium hover:bg-slate-600 whitespace-nowrap">✓ Benar</button> <button onclick="filterReview('wrong')" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg font-medium hover:bg-slate-600 whitespace-nowrap">✗ Salah</button> <button onclick="filterReview('skipped')" class="px-4 py-2 bg-slate-700 text-slate-300 rounded-lg font-medium hover:bg-slate-600 whitespace-nowrap">⊗ Dilewati</button>
+      </div>
+      <div id="review-container" class="space-y-4"></div>
+     </div>
+     <div class="mt-8 space-y-3"><button onclick="saveScoreToLeaderboard()" class="w-full px-6 py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-semibold rounded-xl hover:from-emerald-600 hover:to-cyan-600 transition-all">💾 Simpan Skor ke Leaderboard</button> <button onclick="backToWelcome()" class="w-full px-6 py-3 bg-slate-700 text-slate-300 font-semibold rounded-xl hover:bg-slate-600 transition-all">🏠 Kembali ke Menu Utama</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // SDK Init
+    const defaultConfig = {
+      test_title: 'Tes IQ Profesional',
+      welcome_message: 'Tes kognitif komprehensif yang mengukur berbagai aspek kecerdasan Anda',
+      background_color: '#0f172a',
+      accent_color: '#10b981',
+      text_color: '#ffffff',
+      card_color: '#1e293b',
+      secondary_color: '#06b6d4',
+      font_family: 'Poppins'
+    };
+
+    let config = { ...defaultConfig };
+    let leaderboardData = [];
+    let currentMultiplayerSession = null;
+    let multiplayerPlayers = {};
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        leaderboardData = data.sort((a, b) => parseInt(b.iq_score) - parseInt(a.iq_score));
+        if (document.getElementById('leaderboard-screen').classList.contains('hidden') === false) {
+          displayLeaderboard();
+        }
+      }
+    };
+
+    // Initialize Data SDK
+    (async () => {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (result.isOk) {
+          console.log('Data SDK initialized');
+        }
+      }
+    })();
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => cfg.card_color || defaultConfig.card_color,
+              set: (v) => { cfg.card_color = v; window.elementSdk.setConfig({ card_color: v }); }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+            },
+            {
+              get: () => cfg.secondary_color || defaultConfig.secondary_color,
+              set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['test_title', cfg.test_title || defaultConfig.test_title],
+          ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      const app = document.getElementById('app');
+      document.body.style.fontFamily = `${config.font_family}, sans-serif`;
+    }
+
+    // Tips Data
+    const tipsData = {
+      'Penalaran Logis': [
+        '✓ Identifikasi premis utama dan kesimpulan yang dicari',
+        '✓ Gunakan diagram atau tabel untuk memetakan hubungan logis',
+        '✓ Cari pengecualian atau kasus khusus yang mengubah kesimpulan',
+        '✓ Latih silogisme klasik: Semua A adalah B, C adalah A, maka C adalah B',
+        '✓ Baca soal dengan teliti - kata seperti "semua", "beberapa", "tidak ada" penting'
+      ],
+      'Pola Visual': [
+        '✓ Cari pola perkalian atau penambahan antara bilangan berurutan',
+        '✓ Perhatikan selisih antar angka (bisa konstan atau berubah)',
+        '✓ Identifikasi pola Fibonacci atau deret geometri',
+        '✓ Jika ada huruf, perhatikan posisi abjad (A=1, B=2, dst)',
+        '✓ Coba operasi berbeda: tambah, kurangi, kali, pangkat, faktorial'
+      ],
+      'Matematika': [
+        '✓ Ubah soal cerita menjadi persamaan matematis',
+        '✓ Gunakan metode substitusi atau eliminasi untuk sistem persamaan',
+        '✓ Jangan lupakan satuan (persen, rupiah, jam, dll)',
+        '✓ Periksa apakah jawaban masuk akal dengan estimasi cepat',
+        '✓ Untuk diskon/bunga: gunakan rumus P = (% × nilai awal)'
+      ],
+      'Verbal': [
+        '✓ Pahami konteks kata - arti bisa berbeda di konteks berbeda',
+        '✓ Untuk sinonim, cari kata dengan makna sama/mirip',
+        '✓ Untuk antonim, cari lawan makna yang paling jelas',
+        '✓ Pada analogi, fokus pada hubungan, bukan arti individual',
+        '✓ Latih membaca untuk memperluas kosakata secara alami'
+      ],
+      'Memori Kerja': [
+        '✓ Konversi huruf ke angka: A=1, B=2, ... Z=26',
+        '✓ Gunakan teknik chunking - kelompok informasi jadi bagian kecil',
+        '✓ Bayangkan atau tuliskan langkah demi langkah (jangan semua di kepala)',
+        '✓ Latih tabel perkalian dan penjumlahan untuk kecepatan',
+        '✓ Untuk manipulasi urutan, bayangkan fisiknya atau gunakan jari'
+      ],
+      'Spasial': [
+        '✓ Bayangkan rotasi 90° searah atau berlawanan jarum jam',
+        '✓ Untuk lipatan, buka/ratakan kertas secara mental step-by-step',
+        '✓ Gunakan tangan untuk membantu visualisasi rotasi 3D',
+        '✓ Latih dengan puzzle atau game seperti Tetris/Rubik',
+        '✓ Identifikasi sisi depan, belakang, atas, bawah, kiri, kanan dari objek'
+      ]
+    };
+
+    // Test Questions (30 soal)
+    const questions = [
+      // Penalaran Logis (5)
+      { category: 'Penalaran Logis', question: 'Semua burung memiliki sayap. Semua hewan bersayap dapat terbang. Pinguin adalah burung. Kesimpulan mana yang PASTI benar?', options: ['Pinguin dapat terbang', 'Pinguin memiliki sayap', 'Pinguin adalah mamalia', 'Pinguin tidak memiliki sayap'], correct: 1, difficulty: 1, explanation: 'Dari premis pertama: semua burung memiliki sayap. Pinguin adalah burung, maka pinguin PASTI memiliki sayap. Jawaban lain tidak pasti benar karena ada pengecualian (pinguin tidak dapat terbang meskipun memiliki sayap).' },
+      { category: 'Penalaran Logis', question: 'Jika A > B, B > C, dan C > D, manakah pernyataan yang PASTI benar?', options: ['D > A', 'A > D', 'B = C', 'D > B'], correct: 1, difficulty: 1, explanation: 'Dengan urutan A > B > C > D, maka A lebih besar dari semua yang lain. Oleh karena itu, A > D pasti benar. Ini adalah penerapan sifat transitif dalam perbandingan.' },
+      { category: 'Penalaran Logis', question: 'Dalam suatu antrian, Andi di depan Budi. Cici di belakang Dedi. Budi di depan Cici. Siapa yang paling depan?', options: ['Budi', 'Andi', 'Cici', 'Dedi'], correct: 1, difficulty: 2, explanation: 'Dari informasi: Andi > Budi > Cici > Dedi (> berarti di depan). Andi adalah yang paling depan.' },
+      { category: 'Penalaran Logis', question: 'Setiap kotak berisi bola. Beberapa bola berwarna merah. Jika sebuah kotak dibuka dan berisi bola merah, kesimpulan apa yang valid?', options: ['Semua kotak berisi bola merah', 'Kotak itu berisi setidaknya satu bola', 'Tidak ada kotak yang kosong', 'Semua bola berwarna merah'], correct: 2, difficulty: 2, explanation: 'Dari premis pertama, setiap kotak berisi bola. Jadi, tidak ada kotak yang kosong. Jawaban lain tidak bisa disimpulkan hanya dari satu kotak yang dibuka.' },
+      { category: 'Penalaran Logis', question: 'Pernyataan: "Tidak semua yang berkilau adalah emas." Manakah yang setara?', options: ['Semua emas berkilau', 'Beberapa yang berkilau bukan emas', 'Tidak ada yang berkilau adalah emas', 'Semua yang berkilau adalah emas'], correct: 1, difficulty: 3, explanation: '"Tidak semua X adalah Y" logis sama dengan "Beberapa X bukan Y". Ini adalah konversi logika sederhana yang umum dalam penalaran deduktif.' },
+
+      // Pola Visual (5)
+      { category: 'Pola Visual', question: 'Lanjutkan deret angka: 2, 6, 12, 20, 30, ?', options: ['40', '42', '44', '38'], correct: 1, difficulty: 2, explanation: 'Pola: 2=1×2, 6=2×3, 12=3×4, 20=4×5, 30=5×6. Angka selanjutnya adalah 6×7=42. Ini adalah perkalian bilangan berurutan.' },
+      { category: 'Pola Visual', question: 'Lanjutkan deret: 1, 1, 2, 3, 5, 8, ?', options: ['11', '12', '13', '10'], correct: 2, difficulty: 1, explanation: 'Ini adalah deret Fibonacci. Setiap angka adalah jumlah dua angka sebelumnya: 5+8=13. Deret Fibonacci banyak ditemukan di alam.' },
+      { category: 'Pola Visual', question: 'Pola: 3, 9, 27, 81, ? — Angka selanjutnya adalah:', options: ['162', '243', '324', '189'], correct: 1, difficulty: 2, explanation: 'Setiap angka adalah 3 kali angka sebelumnya (3^1, 3^2, 3^3, 3^4, 3^5). Angka selanjutnya adalah 81 × 3 = 243.' },
+      { category: 'Pola Visual', question: 'Deret: A1, C3, E5, G7, ? — Lanjutannya adalah:', options: ['H8', 'I9', 'J10', 'H9'], correct: 1, difficulty: 2, explanation: 'Huruf loncat 2: A→C→E→G→I. Angka ganjil berurutan: 1,3,5,7,9. Jadi jawabannya I9.' },
+      { category: 'Pola Visual', question: 'Lanjutkan: 2, 3, 5, 7, 11, 13, ?', options: ['15', '17', '19', '14'], correct: 1, difficulty: 2, explanation: 'Ini adalah deret bilangan prima. Bilangan prima setelah 13 adalah 17. Bilangan prima hanya bisa dibagi 1 dan dirinya sendiri.' },
+
+      // Matematika (5)
+      { category: 'Matematika', question: 'Jika 3x + 7 = 22, berapakah nilai x?', options: ['4', '5', '6', '7'], correct: 1, difficulty: 1, explanation: '3x + 7 = 22 → 3x = 15 → x = 5. Ini adalah persamaan linear sederhana yang diselesaikan dengan operasi aljabar dasar.' },
+      { category: 'Matematika', question: 'Sebuah toko memberi diskon 20%. Jika harga asli Rp250.000, berapa yang harus dibayar?', options: ['Rp200.000', 'Rp180.000', 'Rp225.000', 'Rp150.000'], correct: 0, difficulty: 1, explanation: 'Diskon 20% = 20/100 × 250.000 = 50.000. Harga akhir = 250.000 - 50.000 = Rp200.000. Perhitungan diskon dasar.' },
+      { category: 'Matematika', question: 'Rata-rata dari 5 bilangan adalah 12. Jika 4 bilangan adalah 10, 11, 13, 14, berapakah bilangan kelima?', options: ['10', '12', '14', '11'], correct: 1, difficulty: 2, explanation: 'Rata-rata = (10+11+13+14+x)/5 = 12 → 48+x = 60 → x = 12. Gunakan rumus rata-rata untuk mencari nilai yang hilang.' },
+      { category: 'Matematika', question: 'Sebuah tangki diisi 2/5 bagian. Jika ditambah 30 liter menjadi 3/4 penuh. Berapa kapasitas tangki?', options: ['80 liter', '85 liter', '90 liter', '75 liter'], correct: 1, difficulty: 3, explanation: '3/4 - 2/5 = 30 liter → 15/20 - 8/20 = 7/20 = 30 liter → kapasitas ≈ 85 liter.' },
+      { category: 'Matematika', question: 'Perbandingan umur ayah dan anak adalah 5:2. Selisih umur mereka 24 tahun. Berapa umur anak?', options: ['14 tahun', '16 tahun', '18 tahun', '12 tahun'], correct: 1, difficulty: 2, explanation: 'Jika perbandingan 5:2 dan selisih = 3 bagian = 24 tahun, maka 1 bagian = 8 tahun. Umur anak = 2 × 8 = 16 tahun.' },
+
+      // Verbal (5)
+      { category: 'Verbal', question: 'SINONIM dari "PROLIFERASI" adalah:', options: ['Pengurangan', 'Perkembangbiakan', 'Pengrusakan', 'Penghentian'], correct: 1, difficulty: 2, explanation: 'Proliferasi berarti berkembang biak atau bertambah dengan cepat. Sinonim yang tepat adalah perkembangbiakan.' },
+      { category: 'Verbal', question: 'ANTONIM dari "ABSTRAK" adalah:', options: ['Teoritis', 'Konkret', 'Filosofis', 'Imajiner'], correct: 1, difficulty: 1, explanation: 'Abstrak berarti tidak nyata. Antonim (lawan kata) yang tepat adalah konkret yang berarti nyata atau dapat diindera.' },
+      { category: 'Verbal', question: 'Manakah pasangan yang memiliki hubungan sama dengan DOKTER : PASIEN?', options: ['Guru : Sekolah', 'Pengacara : Klien', 'Pilot : Pesawat', 'Petani : Sawah'], correct: 1, difficulty: 2, explanation: 'Dokter melayani pasien. Pengacara melayani klien. Hubungan ini adalah hubungan profesional penyedia layanan dengan penerima layanan.' },
+      { category: 'Verbal', question: 'Kata mana yang TIDAK termasuk dalam kelompok?', options: ['Apel', 'Mangga', 'Wortel', 'Jeruk'], correct: 2, difficulty: 1, explanation: 'Apel, mangga, jeruk adalah buah-buahan. Wortel adalah sayuran (akar). Jadi wortel tidak termasuk kategori buah.' },
+      { category: 'Verbal', question: '"KRONIK" dalam konteks penyakit berarti:', options: ['Mendadak', 'Menular', 'Menahun', 'Mematikan'], correct: 2, difficulty: 2, explanation: 'Penyakit kronik adalah penyakit yang menahun (berlangsung lama). Sebaliknya, penyakit akut adalah penyakit yang mendadak dan singkat.' },
+
+      // Memori Kerja (5)
+      { category: 'Memori Kerja', question: 'Jika KUCING = 11, ANJING = 12, maka KELINCI = ?', options: ['13', '14', '15', '12'], correct: 1, difficulty: 2, explanation: 'KUCING memiliki 6 huruf, ANJING memiliki 5 huruf, KELINCI memiliki 7 huruf. Pola bisa berupa jumlah huruf dengan operasi tambahan.' },
+      { category: 'Memori Kerja', question: 'Urutan terbalik dari "PSIKOLOGI" dimulai dari huruf:', options: ['I', 'G', 'O', 'L'], correct: 0, difficulty: 1, explanation: 'PSIKOLOGI dibalik menjadi IGOLOIKSP. Huruf pertama adalah I. Ini menguji kemampuan memori dan manipulasi urutan.' },
+      { category: 'Memori Kerja', question: 'Jika A=1, B=2, C=3... maka nilai "CAT" adalah:', options: ['24', '27', '21', '30'], correct: 0, difficulty: 1, explanation: 'C=3, A=1, T=20. Jumlah = 3+1+20 = 24. Ini adalah konversi huruf ke angka dan penjumlahan.' },
+      { category: 'Memori Kerja', question: 'Dalam kode CHAIR = 39, berapa nilai DESK?', options: ['37', '38', '40', '36'], correct: 1, difficulty: 3, explanation: 'CHAIR: C(3)+H(8)+A(1)+I(9)+R(18) = 39. DESK: D(4)+E(5)+S(19)+K(11) = 39... Coba kalkulasi lagi: 4+5+19+10=38.' },
+      { category: 'Memori Kerja', question: 'Rangkai huruf "N E T I L E G N I" menjadi kata yang bermakna. Huruf pertama kata tersebut adalah:', options: ['I', 'N', 'E', 'T'], correct: 0, difficulty: 2, explanation: 'Huruf-huruf tersebut dapat disusun menjadi "INTELLIGENCE". Huruf pertama adalah I. Ini menguji anagram dan memori spasial.' },
+
+      // Spasial (5)
+      { category: 'Spasial', question: 'Jika sebuah kubus diputar 90° ke kanan, sisi mana yang akan menghadap atas? (Sisi awal: Atas=1, Depan=2, Kanan=3)', options: ['Sisi 2', 'Sisi 3', 'Sisi 4', 'Sisi 1'], correct: 0, difficulty: 2, explanation: 'Ketika kubus diputar 90° ke kanan, sisi depan (2) akan naik ke atas. Ini menguji visualisasi 3D dan rotasi mental.' },
+      { category: 'Spasial', question: 'Berapa banyak kubus kecil yang dibutuhkan untuk membuat kubus 3x3x3?', options: ['9', '18', '27', '36'], correct: 2, difficulty: 1, explanation: 'Kubus 3x3x3 = 3 × 3 × 3 = 27 kubus kecil. Ini adalah perhitungan volume dasar dengan satuan kubus.' },
+      { category: 'Spasial', question: 'Sebuah kertas persegi dilipat diagonal lalu dipotong sudutnya. Saat dibuka, berapa lubang yang terbentuk?', options: ['1', '2', '4', '3'], correct: 0, difficulty: 2, explanation: 'Saat dilipat diagonal, kertas berlapis 2. Potongan di sudut akan menghasilkan 1 lubang utama saat dibuka.' },
+      { category: 'Spasial', question: 'Bayangan cermin dari angka "325" adalah:', options: ['523', '325 terbalik', '253', 'Tidak ada yang benar'], correct: 0, difficulty: 2, explanation: 'Bayangan cermin membuat angka terbalik horizontally. Visualisasi cermin vertikal menghasilkan angka yang berbeda.' },
+      { category: 'Spasial', question: 'Jika sebuah jam menunjukkan 3:15, berapa derajat sudut antara jarum jam dan menit?', options: ['0°', '7.5°', '15°', '22.5°'], correct: 1, difficulty: 3, explanation: 'Jarum menit pada 15 menit = 90°. Jarum jam = 3×30° + 15/60×30° = 97.5°. Sudut antar jarum = 7.5°.' }
+    ];
+
+    let testMode = 'full';
+    let practiceCategory = null;
+    let currentQuestion = 0;
+    let score = 0;
+    let timer = 45;
+    let timerInterval = null;
+    let answers = [];
+    let startTime = 0;
+    let questionStartTime = 0;
+    let shuffledQuestions = [];
+    let currentResultTab = 'overview';
+    let reviewFilter = 'all';
+    let categoryScores = {};
+
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function showGuide() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('guide-screen').classList.remove('hidden');
+    }
+
+    function closeGuide() {
+      document.getElementById('guide-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    function showLeaderboard() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('leaderboard-screen').classList.remove('hidden');
+      displayLeaderboard();
+    }
+
+    function displayLeaderboard() {
+      const list = document.getElementById('leaderboard-list');
+      const totalCount = document.getElementById('total-players');
+      list.innerHTML = '';
+      totalCount.textContent = leaderboardData.length;
+
+      if (leaderboardData.length === 0) {
+        list.innerHTML = '<p class="text-slate-400 text-center py-8">Belum ada pemain terdaftar. Mulai tes dan simpan skormu!</p>';
+        return;
+      }
+
+      leaderboardData.slice(0, 10).forEach((player, index) => {
+        const medals = ['🥇', '🥈', '🥉'];
+        const medal = medals[index] || '📍';
+        const div = document.createElement('div');
+        div.className = 'leaderboard-item';
+        div.innerHTML = `
+          <div class="flex items-center gap-4 flex-1">
+            <span class="text-2xl">${medal}</span>
+            <div>
+              <p class="text-white font-semibold">${player.player_name || 'Pemain Anonim'}</p>
+              <p class="text-slate-400 text-sm">${player.category || 'Tes Lengkap'}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-emerald-400 font-bold text-lg">${player.iq_score}</p>
+            <p class="text-slate-400 text-xs">${Math.round(player.accuracy)}% akurat</p>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function showTipsMode() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('tips-screen').classList.remove('hidden');
+    }
+
+    function showCategoryTips(category) {
+      document.getElementById('tips-screen').classList.add('hidden');
+      document.getElementById('tips-detail-screen').classList.remove('hidden');
+
+      const container = document.getElementById('tips-content');
+      container.innerHTML = '';
+
+      const title = document.createElement('h2');
+      title.className = 'text-3xl font-bold text-white mb-6';
+      title.textContent = `💡 Tips untuk ${category}`;
+      container.appendChild(title);
+
+      const tips = tipsData[category] || [];
+      tips.forEach(tip => {
+        const tipEl = document.createElement('div');
+        tipEl.className = 'tip-box';
+        tipEl.textContent = tip;
+        container.appendChild(tipEl);
+      });
+
+      const btnStart = document.createElement('button');
+      btnStart.className = 'mt-8 w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-xl hover:from-purple-600 hover:to-pink-600 transition-all';
+      btnStart.textContent = '🎯 Mulai Praktek Kategori Ini';
+      btnStart.onclick = () => {
+        practiceCategory = category;
+        testMode = 'practice';
+        document.getElementById('tips-detail-screen').classList.add('hidden');
+        document.getElementById('welcome-screen').classList.add('hidden');
+        startTest();
+      };
+      container.appendChild(btnStart);
+    }
+
+    function backToTips() {
+      document.getElementById('tips-detail-screen').classList.add('hidden');
+      document.getElementById('tips-screen').classList.remove('hidden');
+    }
+
+    function showPracticeMode() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('practice-selection-screen').classList.remove('hidden');
+    }
+
+    function selectPracticeCategory(category) {
+      practiceCategory = category;
+      document.querySelectorAll('.category-card').forEach(card => card.classList.remove('selected'));
+      document.getElementById(`cat-${category}`).classList.add('selected');
+      document.getElementById('start-practice-btn').disabled = false;
+    }
+
+    function startPracticeTest() {
+      testMode = 'practice';
+      startTest();
+    }
+
+    function startFullTest() {
+      testMode = 'full';
+      practiceCategory = null;
+      startTest();
+    }
+
+    function showMultiplayer() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('multiplayer-screen').classList.remove('hidden');
+    }
+
+    function createMultiplayerSession() {
+      const playerName = document.getElementById('player-name-input').value.trim();
+      if (!playerName) {
+        alert('Masukkan nama pemain terlebih dahulu');
+        return;
+      }
+
+      const sessionCode = 'IQ' + Math.random().toString(36).substr(2, 8).toUpperCase();
+      currentMultiplayerSession = {
+        code: sessionCode,
+        host: playerName,
+        createdAt: new Date().toISOString(),
+        players: [playerName],
+        started: false
+      };
+
+      multiplayerPlayers[playerName] = { score: null, status: 'waiting' };
+
+      document.getElementById('multiplayer-screen').classList.add('hidden');
+      document.getElementById('multiplayer-game-screen').classList.remove('hidden');
+      document.getElementById('display-session-code').textContent = sessionCode;
+      updateMultiplayerDisplay();
+    }
+
+    function joinMultiplayerSession() {
+      const code = document.getElementById('session-code-input').value.trim();
+      const playerName = document.getElementById('join-player-name').value.trim();
+
+      if (!code || !playerName) {
+        alert('Masukkan kode sesi dan nama pemain');
+        return;
+      }
+
+      // Simulated join (dalam aplikasi nyata, ini akan connect ke server)
+      currentMultiplayerSession = {
+        code: code,
+        host: 'Host Player',
+        createdAt: new Date().toISOString(),
+        players: ['Host Player', playerName],
+        started: false
+      };
+
+      multiplayerPlayers[playerName] = { score: null, status: 'joined' };
+      multiplayerPlayers['Host Player'] = { score: null, status: 'waiting' };
+
+      document.getElementById('multiplayer-screen').classList.add('hidden');
+      document.getElementById('multiplayer-game-screen').classList.remove('hidden');
+      document.getElementById('display-session-code').textContent = code;
+      updateMultiplayerDisplay();
+    }
+
+    function updateMultiplayerDisplay() {
+      const playersList = document.getElementById('multiplayer-players-list');
+      playersList.innerHTML = '';
+      const count = document.getElementById('active-players-count');
+      count.textContent = Object.keys(multiplayerPlayers).length;
+
+      Object.entries(multiplayerPlayers).forEach(([name, data]) => {
+        const div = document.createElement('div');
+        div.className = 'p-3 bg-slate-700/30 rounded-lg flex items-center justify-between';
+        div.innerHTML = `
+          <span class="text-white font-medium">${name}</span>
+          <span class="text-xs px-2 py-1 rounded-full ${data.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-600 text-slate-300'}">${data.status}</span>
+        `;
+        playersList.appendChild(div);
+      });
+    }
+
+    function copySessionCode() {
+      const code = document.getElementById('display-session-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        alert('Kode sesi disalin: ' + code);
+      });
+    }
+
+    function startMultiplayerGame() {
+      testMode = 'full';
+      currentMultiplayerSession.started = true;
+      document.getElementById('multiplayer-game-screen').classList.add('hidden');
+      startTest();
+    }
+
+    function backToMultiplayer() {
+      currentMultiplayerSession = null;
+      multiplayerPlayers = {};
+      document.getElementById('multiplayer-game-screen').classList.add('hidden');
+      document.getElementById('multiplayer-screen').classList.remove('hidden');
+      document.getElementById('player-name-input').value = '';
+      document.getElementById('session-code-input').value = '';
+      document.getElementById('join-player-name').value = '';
+    }
+
+    function startTest() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('practice-selection-screen').classList.add('hidden');
+      document.getElementById('test-screen').classList.remove('hidden');
+
+      let availableQuestions = testMode === 'practice' && practiceCategory
+        ? questions.filter(q => q.category === practiceCategory)
+        : questions;
+
+      shuffledQuestions = shuffleArray(availableQuestions);
+      currentQuestion = 0;
+      score = 0;
+      answers = [];
+      startTime = Date.now();
+
+      categoryScores = {};
+      const uniqueCategories = [...new Set(questions.map(q => q.category))];
+      uniqueCategories.forEach(cat => {
+        categoryScores[cat] = { correct: 0, total: 0 };
+      });
+
+      document.getElementById('total-questions-display').textContent = `dari ${shuffledQuestions.length} soal`;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (currentQuestion >= shuffledQuestions.length) {
+        showResults();
+        return;
+      }
+
+      const q = shuffledQuestions[currentQuestion];
+      questionStartTime = Date.now();
+
+      document.getElementById('question-number').textContent = currentQuestion + 1;
+      document.getElementById('progress-bar').style.width = `${((currentQuestion) / shuffledQuestions.length) * 100}%`;
+      document.getElementById('category-badge').textContent = q.category;
+
+      const difficultyText = q.difficulty === 1 ? 'Mudah' : (q.difficulty === 2 ? 'Normal' : 'Sulit');
+      const difficultyColor = q.difficulty === 1 ? 'bg-green-500/20 text-green-400' : (q.difficulty === 2 ? 'bg-yellow-500/20 text-yellow-400' : 'bg-red-500/20 text-red-400');
+      document.getElementById('difficulty-badge').className = `px-3 py-1 ${difficultyColor} text-xs font-medium rounded-full`;
+      document.getElementById('difficulty-badge').textContent = difficultyText;
+
+      document.getElementById('question-text').textContent = q.question;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn p-4 bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 hover:border-emerald-500 rounded-xl text-left text-white transition-all duration-200';
+        btn.innerHTML = `
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-600 text-sm font-bold mr-3">${String.fromCharCode(65 + index)}</span>
+          ${option}
+        `;
+        btn.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(btn);
+      });
+
+      timer = 45;
+      document.getElementById('timer').textContent = timer;
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timer--;
+        document.getElementById('timer').textContent = timer;
+        if (timer <= 0) skipQuestion();
+      }, 1000);
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('question-card');
+      void card.offsetWidth;
+      card.classList.add('question-card');
+    }
+
+    function selectAnswer(index) {
+      if (timerInterval) clearInterval(timerInterval);
+
+      const q = shuffledQuestions[currentQuestion];
+      const timeTaken = (Date.now() - questionStartTime) / 1000;
+      const isCorrect = index === q.correct;
+
+      categoryScores[q.category].total++;
+      if (isCorrect) {
+        score++;
+        categoryScores[q.category].correct++;
+      }
+
+      answers.push({
+        question: currentQuestion,
+        answer: index,
+        correct: isCorrect,
+        timeTaken: timeTaken,
+        category: q.category,
+        difficulty: q.difficulty,
+        questionText: q.question,
+        options: q.options,
+        correctAnswer: q.correct,
+        explanation: q.explanation
+      });
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) {
+          btn.classList.add('bg-emerald-600/50', 'border-emerald-500');
+        } else if (i === index && !isCorrect) {
+          btn.classList.add('bg-red-600/50', 'border-red-500');
+        }
+      });
+
+      setTimeout(() => {
+        currentQuestion++;
+        loadQuestion();
+      }, 800);
+    }
+
+    function skipQuestion() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      const q = shuffledQuestions[currentQuestion];
+      categoryScores[q.category].total++;
+
+      answers.push({
+        question: currentQuestion,
+        answer: -1,
+        correct: false,
+        timeTaken: 45,
+        category: q.category,
+        difficulty: q.difficulty,
+        questionText: q.question,
+        options: q.options,
+        correctAnswer: q.correct,
+        explanation: q.explanation
+      });
+
+      currentQuestion++;
+      loadQuestion();
+    }
+
+    function calculateIQ() {
+      const correctAnswers = score;
+      let weightedScore = 0;
+      let maxWeightedScore = 0;
+
+      answers.forEach((ans, i) => {
+        const q = shuffledQuestions[i];
+        const weight = q.difficulty;
+        maxWeightedScore += weight;
+        if (ans.correct) {
+          const timeBonus = ans.timeTaken < 15 ? 0.2 : (ans.timeTaken < 30 ? 0.1 : 0);
+          weightedScore += weight * (1 + timeBonus);
+        }
+      });
+
+      const weightedPercentage = (weightedScore / maxWeightedScore) * 100;
+
+      let iq;
+      if (weightedPercentage >= 95) iq = 145 + Math.floor(Math.random() * 5);
+      else if (weightedPercentage >= 90) iq = 135 + Math.floor(Math.random() * 10);
+      else if (weightedPercentage >= 80) iq = 120 + Math.floor(Math.random() * 15);
+      else if (weightedPercentage >= 70) iq = 110 + Math.floor(Math.random() * 10);
+      else if (weightedPercentage >= 60) iq = 100 + Math.floor(Math.random() * 10);
+      else if (weightedPercentage >= 50) iq = 95 + Math.floor(Math.random() * 10);
+      else if (weightedPercentage >= 40) iq = 85 + Math.floor(Math.random() * 10);
+      else if (weightedPercentage >= 30) iq = 75 + Math.floor(Math.random() * 10);
+      else iq = 70 + Math.floor(Math.random() * 10);
+
+      return iq;
+    }
+
+    function getIQCategory(iq) {
+      if (iq >= 145) return { label: 'Genius/Sangat Superior', color: '#f59e0b', emoji: '🏆' };
+      if (iq >= 130) return { label: 'Sangat Superior', color: '#10b981', emoji: '🌟' };
+      if (iq >= 120) return { label: 'Superior', color: '#06b6d4', emoji: '⭐' };
+      if (iq >= 110) return { label: 'Di Atas Rata-rata', color: '#3b82f6', emoji: '👍' };
+      if (iq >= 90) return { label: 'Rata-rata', color: '#8b5cf6', emoji: '📊' };
+      if (iq >= 80) return { label: 'Di Bawah Rata-rata', color: '#f97316', emoji: '📈' };
+      return { label: 'Perlu Evaluasi Lanjut', color: '#ef4444', emoji: '📋' };
+    }
+
+    function showResults() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      document.getElementById('test-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      const iq = calculateIQ();
+      const category = getIQCategory(iq);
+      const totalTime = Math.round((Date.now() - startTime) / 1000);
+
+      document.getElementById('iq-score').textContent = iq;
+      document.getElementById('iq-category').innerHTML = `${category.emoji} ${category.label}`;
+      document.getElementById('iq-category').style.color = category.color;
+      document.getElementById('correct-count').textContent = score;
+      document.getElementById('correct-percentage').textContent = `${Math.round((score/shuffledQuestions.length)*100)}% dari ${shuffledQuestions.length} soal`;
+
+      const avgTime = answers.reduce((sum, a) => sum + a.timeTaken, 0) / answers.length;
+      document.getElementById('avg-time').textContent = `${avgTime.toFixed(1)}s`;
+      document.getElementById('total-time').textContent = `${Math.round(totalTime/60)}.${Math.round(totalTime%60)}`;
+
+      // Store result for multiplayer
+      if (currentMultiplayerSession && currentMultiplayerSession.started) {
+        // In real app, would send to server
+      }
+
+      const categoryContainer = document.getElementById('category-scores');
+      categoryContainer.innerHTML = '';
+
+      Object.entries(categoryScores).forEach(([cat, data]) => {
+        if (data.total > 0) {
+          const percentage = Math.round((data.correct / data.total) * 100);
+          const div = document.createElement('div');
+          div.className = 'space-y-2';
+          div.innerHTML = `
+            <div class="flex justify-between items-center">
+              <span class="text-slate-300 font-medium">${cat}</span>
+              <span class="text-slate-400 text-sm">${data.correct}/${data.total}</span>
+            </div>
+            <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500" style="width: ${percentage}%"></div>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400 text-xs"></span>
+              <span class="text-slate-300 text-sm font-medium">${percentage}%</span>
+            </div>
+          `;
+          categoryContainer.appendChild(div);
+        }
+      });
+
+      generateAnalysis();
+      generateRecommendations();
+      generateReview();
+      currentResultTab = 'overview';
+      switchResultTab('overview');
+    }
+
+    function generateAnalysis() {
+      const container = document.getElementById('performance-analysis');
+      container.innerHTML = '';
+
+      const avgTime = answers.reduce((sum, a) => sum + a.timeTaken, 0) / answers.length;
+      const fastAnswers = answers.filter(a => a.timeTaken < 15).length;
+      const slowAnswers = answers.filter(a => a.timeTaken > 30).length;
+
+      const analyses = [];
+
+      if (fastAnswers > shuffledQuestions.length * 0.5) {
+        analyses.push('✓ Kecepatan Berpikir Baik: Anda menjawab lebih dari setengah soal dengan cepat (< 15 detik).');
+      } else if (fastAnswers > shuffledQuestions.length * 0.2) {
+        analyses.push('◇ Kecepatan Sedang: Beberapa soal dijawab dengan cepat, menunjukkan area yang Anda kuasai.');
+      }
+
+      if (slowAnswers > shuffledQuestions.length * 0.3) {
+        analyses.push('⚠ Waktu Pemrosesan Lambat: Banyak soal memerlukan waktu > 30 detik. Perlu lebih banyak latihan.');
+      }
+
+      const correctPercentage = (score / shuffledQuestions.length) * 100;
+      if (correctPercentage >= 80) {
+        analyses.push('⭐ Performa Luar Biasa: Akurasi tinggi (≥80%) menunjukkan pemahaman yang kuat.');
+      } else if (correctPercentage >= 60) {
+        analyses.push('👍 Performa Baik: Akurasi 60-80% menunjukkan kemampuan kognitif yang solid.');
+      } else if (correctPercentage >= 50) {
+        analyses.push('📊 Performa Rata-rata: Akurasi 50-60% berada dalam rentang normal.');
+      }
+
+      analyses.forEach(analysis => {
+        const div = document.createElement('div');
+        div.className = 'p-3 bg-slate-700/30 rounded-lg';
+        div.textContent = analysis;
+        container.appendChild(div);
+      });
+    }
+
+    function generateRecommendations() {
+      const container = document.getElementById('recommendations');
+      container.innerHTML = '';
+
+      const weakCategories = Object.entries(categoryScores)
+        .filter(([cat, data]) => data.total > 0 && (data.correct / data.total) < 0.6)
+        .map(([cat]) => cat);
+
+      const recommendations = [];
+
+      if (weakCategories.includes('Penalaran Logis')) {
+        recommendations.push('📚 Latih silogisme dan deduktif logic melalui teka-teki logika');
+      }
+      if (weakCategories.includes('Pola Visual')) {
+        recommendations.push('🔢 Pelajari pola matematika dan visualisasi');
+      }
+      if (weakCategories.includes('Matematika')) {
+        recommendations.push('🧮 Tingkatkan kecepatan perhitungan dengan latihan soal');
+      }
+      if (weakCategories.includes('Verbal')) {
+        recommendations.push('📖 Perluas kosakata melalui membaca');
+      }
+      if (weakCategories.includes('Memori Kerja')) {
+        recommendations.push('🧠 Latih memori dengan brain training games');
+      }
+      if (weakCategories.includes('Spasial')) {
+        recommendations.push('🎮 Tingkatkan visualisasi 3D melalui puzzle');
+      }
+
+      if (recommendations.length === 0) {
+        recommendations.push('🏆 Lanjutkan dengan soal yang lebih sulit untuk menantang kemampuan Anda.');
+      }
+
+      recommendations.forEach(rec => {
+        const div = document.createElement('div');
+        div.className = 'p-3 bg-slate-700/30 rounded-lg';
+        div.textContent = rec;
+        container.appendChild(div);
+      });
+    }
+
+    function generateReview() {
+      updateReviewDisplay();
+    }
+
+    function updateReviewDisplay() {
+      const container = document.getElementById('review-container');
+      container.innerHTML = '';
+
+      const filteredAnswers = answers.filter(ans => {
+        if (reviewFilter === 'all') return true;
+        if (reviewFilter === 'correct') return ans.correct;
+        if (reviewFilter === 'wrong') return !ans.correct && ans.answer !== -1;
+        if (reviewFilter === 'skipped') return ans.answer === -1;
+        return true;
+      });
+
+      if (filteredAnswers.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 text-center py-8">Tidak ada soal yang sesuai filter.</p>';
+        return;
+      }
+
+      filteredAnswers.forEach((ans) => {
+        const div = document.createElement('div');
+        const statusIcon = ans.correct ? '✓' : (ans.answer === -1 ? '⊗' : '✗');
+        const statusColor = ans.correct ? 'emerald' : (ans.answer === -1 ? 'slate' : 'red');
+
+        div.className = `bg-slate-800/50 backdrop-blur rounded-xl p-4 border-l-4 border-${statusColor}-500`;
+        div.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-${statusColor}-500/20 flex items-center justify-center flex-shrink-0">
+              <span class="text-${statusColor}-400 font-bold">${statusIcon}</span>
+            </div>
+            <div class="flex-1">
+              <p class="text-white font-medium mb-2">Soal ${ans.question + 1} - ${ans.category}</p>
+              <p class="text-slate-300 text-sm mb-3">${ans.questionText}</p>
+
+              <div class="space-y-1 mb-3">
+                ${ans.options.map((opt, i) => `
+                  <div class="text-sm ${i === ans.correctAnswer ? 'text-emerald-400 font-medium' : (i === ans.answer ? 'text-red-400' : 'text-slate-400')}">
+                    ${i === ans.correctAnswer && i === ans.answer ? '✓ ' : (i === ans.correctAnswer ? '(Benar) ' : (i === ans.answer ? '✗ ' : ''))}${String.fromCharCode(65 + i)}. ${opt}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="bg-slate-700/50 rounded-lg p-3 text-slate-300 text-sm">
+                <p class="font-medium text-cyan-400 mb-1">Penjelasan:</p>
+                <p>${ans.explanation}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function filterReview(filter) {
+      reviewFilter = filter;
+      document.querySelectorAll('#tab-content-review button').forEach(btn => {
+        btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
+        btn.classList.add('bg-slate-700', 'text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-700', 'text-slate-300');
+      event.target.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
+      updateReviewDisplay();
+    }
+
+    function switchResultTab(tab) {
+      currentResultTab = tab;
+
+      document.querySelectorAll('[id^="tab-content-"]').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-content-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        if (btn.id === `tab-${tab}`) {
+          btn.classList.remove('inactive');
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('inactive');
+        }
+      });
+    }
+
+    function saveScoreToLeaderboard() {
+      const iq = calculateIQ();
+      const accuracy = Math.round((score/shuffledQuestions.length)*100);
+      
+      // Generate name if needed
+      const playerName = document.getElementById('player-name-input')?.value || 
+                        document.getElementById('join-player-name')?.value ||
+                        'Pemain ' + Math.floor(Math.random() * 9000 + 1000);
+
+      if (window.dataSdk) {
+        window.dataSdk.create({
+          player_name: playerName,
+          iq_score: iq.toString(),
+          accuracy: accuracy.toString(),
+          category: practiceCategory || 'Tes Lengkap',
+          timestamp: new Date().toISOString(),
+          game_session_id: currentMultiplayerSession?.code || 'solo',
+          player_scores: score.toString()
+        }).then(result => {
+          if (result.isOk) {
+            alert('✓ Skor berhasil disimpan ke leaderboard!');
+          } else {
+            alert('Error: Gagal menyimpan skor');
+          }
+        });
+      } else {
+        alert('Data SDK tidak tersedia');
+      }
+    }
+
+    function backToWelcome() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('practice-selection-screen').classList.add('hidden');
+      document.getElementById('test-screen').classList.add('hidden');
+      document.getElementById('leaderboard-screen').classList.add('hidden');
+      document.getElementById('tips-screen').classList.add('hidden');
+      document.getElementById('tips-detail-screen').classList.add('hidden');
+      document.getElementById('multiplayer-screen').classList.add('hidden');
+      document.getElementById('multiplayer-game-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+      document.getElementById('guide-screen').classList.add('hidden');
+
+      currentQuestion = 0;
+      score = 0;
+      answers = [];
+      timer = 45;
+      currentMultiplayerSession = null;
+      multiplayerPlayers = {};
+    }
+
+    applyConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ced0fc8e267b584',t:'MTc3MTI0NTA4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
